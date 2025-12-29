@@ -60,7 +60,12 @@ npx ionic cordova build android --release
 # El APK se genera en: platforms/android/app/build/outputs/apk/
 ```
 
-### iOS (requiere macOS)
+### iOS (requiere macOS + Xcode)
+
+> ⚠️ **Nota**: La generación del IPA para iOS requiere:
+> - macOS con Xcode instalado (~12GB)
+> - Cuenta de Apple Developer ($99/año) para distribución
+> - Certificados y Provisioning Profiles configurados
 
 ```bash
 # Agregar plataforma iOS
@@ -72,6 +77,8 @@ npx ionic cordova build ios
 # Abrir en Xcode para generar IPA
 open platforms/ios/*.xcworkspace
 ```
+
+La configuración de Cordova para iOS está lista. Una vez instalado Xcode, el IPA se puede generar con los comandos anteriores.
 
 ## 🔧 Configuración de Firebase
 
@@ -171,12 +178,12 @@ src/
 
 ## 📥 Descargas
 
-- [APK para Android](./releases/todo-app.apk)
-- [IPA para iOS](./releases/todo-app.ipa)
+- ✅ [**APK para Android**](./todo-app.apk) - Listo para instalar
+- ⏳ **IPA para iOS** - Requiere Xcode + Apple Developer Account (ver instrucciones arriba)
 
 ## 👨‍💻 Autor
 
-Juan Gutierrez - Prueba Técnica Accenture
+Juan Carlos Gutiérrez - Prueba Técnica Accenture
 
 ## 📄 Licencia
 
