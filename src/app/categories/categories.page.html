@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Categorías</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Estado vacío -->
+  <div class="empty-state" *ngIf="categories.length === 0">
+    <ion-icon name="folder-outline" size="large"></ion-icon>
+    <h2>No hay categorías</h2>
+    <p>Toca el botón + para crear una categoría</p>
+  </div>
+
+  <!-- Lista de categorías -->
+  <ion-list *ngIf="categories.length > 0" lines="full">
+    <ion-item-sliding *ngFor="let category of categories">
+      <ion-item>
+        <ion-chip
+          slot="start"
+          [style.--background]="category.color"
+          [style.--color]="'white'"
+        >
+          <ion-icon [name]="category.icon"></ion-icon>
+        </ion-chip>
+        <ion-label>
+          <h2>{{ category.name }}</h2>
+        </ion-label>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="primary" (click)="editCategory(category)">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="deleteCategory(category)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- FAB para agregar categoría -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="addCategory()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

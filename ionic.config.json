@@ -1,0 +1,8 @@
+{
+  "name": "todo-app-ionic",
+  "integrations": {
+    "capacitor": {},
+    "cordova": {}
+  },
+  "type": "angular"
+}

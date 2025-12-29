@@ -1,0 +1,73 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Configuración</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-item>
+      <ion-label>
+        <h2>Habilitar Categorías</h2>
+        <p>Permite organizar tareas por categorías</p>
+      </ion-label>
+      <ion-toggle
+        slot="end"
+        [checked]="enableCategories"
+        (ionChange)="onToggleCategories($event)"
+      ></ion-toggle>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>
+        <h2>Modo Oscuro</h2>
+        <p>Activa el tema oscuro de la aplicación</p>
+      </ion-label>
+      <ion-toggle
+        slot="end"
+        [checked]="enableDarkMode"
+        (ionChange)="onToggleDarkMode($event)"
+      ></ion-toggle>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>
+        <h2>Estadísticas</h2>
+        <p>Muestra estadísticas de productividad</p>
+      </ion-label>
+      <ion-toggle
+        slot="end"
+        [checked]="enableStatistics"
+        (ionChange)="onToggleStatistics($event)"
+      ></ion-toggle>
+    </ion-item>
+  </ion-list>
+
+  <div class="firebase-status">
+    <ion-note>
+      Firebase Remote Config: 
+      <strong [style.color]="isFirebaseConnected ? 'var(--ion-color-success)' : 'var(--ion-color-warning)'">
+        {{ isFirebaseConnected ? 'Conectado' : 'No configurado' }}
+      </strong>
+    </ion-note>
+    <ion-button
+      expand="block"
+      fill="outline"
+      (click)="syncRemoteConfig()"
+      class="sync-button"
+    >
+      Sincronizar Remote Config
+    </ion-button>
+  </div>
+
+  <div class="info-section">
+    <h3>Acerca de Feature Flags</h3>
+    <p>
+      Los Feature Flags permiten activar o desactivar funcionalidades de forma remota 
+      usando Firebase Remote Config, sin necesidad de actualizar la aplicación.
+    </p>
+  </div>
+</ion-content>

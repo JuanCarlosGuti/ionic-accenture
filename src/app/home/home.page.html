@@ -1,0 +1,116 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Mis Tareas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToCategories()">
+        <ion-icon slot="icon-only" name="list-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="goToSettings()">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      (ionInput)="onSearchChange($event)"
+      placeholder="Buscar tareas..."
+      [debounce]="300"
+      animated
+    ></ion-searchbar>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="selectedFilter" (ionChange)="onFilterChange()">
+      <ion-segment-button value="all">
+        <ion-label>Todas</ion-label>
+        <ion-badge *ngIf="totalCount > 0">{{ totalCount }}</ion-badge>
+      </ion-segment-button>
+      <ion-segment-button value="pending">
+        <ion-label>Pendientes</ion-label>
+        <ion-badge *ngIf="pendingCount > 0" color="warning">{{ pendingCount }}</ion-badge>
+      </ion-segment-button>
+      <ion-segment-button value="completed">
+        <ion-label>Completadas</ion-label>
+        <ion-badge *ngIf="completedCount > 0" color="success">{{ completedCount }}</ion-badge>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+
+  <!-- Filtro por categoría -->
+  <ion-toolbar *ngIf="featureFlagService.getFlag('enableCategories') && categories.length > 0">
+    <ion-select
+      placeholder="Filtrar por categoría"
+      [value]="selectedCategoryId"
+      (ionChange)="onCategoryChange($event)"
+      interface="action-sheet"
+    >
+      <ion-select-option [value]="null">Todas las categorías</ion-select-option>
+      <ion-select-option *ngFor="let cat of categories" [value]="cat.id">
+        {{ cat.name }}
+      </ion-select-option>
+    </ion-select>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Estado vacío -->
+  <div class="empty-state" *ngIf="filteredTasks.length === 0">
+    <ion-icon name="checkbox-outline" size="large"></ion-icon>
+    <h2>No hay tareas</h2>
+    <p *ngIf="selectedFilter === 'all'">Toca el botón + para crear tu primera tarea</p>
+    <p *ngIf="selectedFilter === 'pending'">¡Todas tus tareas están completadas!</p>
+    <p *ngIf="selectedFilter === 'completed'">Aún no has completado ninguna tarea</p>
+  </div>
+
+  <!-- Lista de tareas -->
+  <ion-list *ngIf="filteredTasks.length > 0" lines="full">
+    <ion-item-sliding *ngFor="let task of filteredTasks; trackBy: trackByTaskId">
+      <ion-item [class.completed]="task.completed" button (click)="toggleTask(task)">
+        <ion-checkbox
+          slot="start"
+          [checked]="task.completed"
+          (click)="$event.stopPropagation()"
+          (ionChange)="toggleTask(task)"
+        ></ion-checkbox>
+
+        <ion-label>
+          <h2 [class.task-completed-text]="task.completed">{{ task.title }}</h2>
+          <p *ngIf="task.description">{{ task.description }}</p>
+
+          <div class="task-meta" *ngIf="task.categoryId && getCategoryById(task.categoryId) as category">
+            <ion-chip
+              [style.--background]="category.color + '20'"
+              [style.--color]="category.color"
+              size="small"
+            >
+              <ion-icon [name]="category.icon"></ion-icon>
+              <ion-label>{{ category.name }}</ion-label>
+            </ion-chip>
+          </div>
+        </ion-label>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="primary" (click)="editTask(task)">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="deleteTask(task)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- FAB para agregar tarea -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="goToAddTask()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
